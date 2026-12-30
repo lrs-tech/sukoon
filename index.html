@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d1850">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Sukoon · LUMS Religious Society</title>
+  <meta name="description" content="A quiet moment for yourself. Try a private two-minute anxiety check-in or follow a minute of guided breathing.">
+  <meta property="og:title" content="Sukoon · LUMS Religious Society">
+  <meta property="og:description" content="Take a private anxiety check-in or simply spend a minute breathing. Your answers stay on your device.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://lrs-tech.github.io/sukoon/twilight.jpg">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M20 5.5a5.5 5.5 0 0 0-8 0l-.1.2-.2-.2a5.5 5.5 0 0 0-7.9 7.7l8.1 7.4 8.1-7.4a5.5 5.5 0 0 0 0-7.7Z"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.7"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4.5v2"/></symbol>
+    <symbol id="wind" viewBox="0 0 24 24"><path d="M2 8h9a3 3 0 1 0-3-3M3 12h16a3 3 0 1 0-3-3M5 16h8a3 3 0 1 1-3 3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.35"/></symbol>
+    <symbol id="ornament" viewBox="0 0 60 14"><path d="M0 7H44" stroke="currentColor" stroke-width="1" opacity=".7"/><path fill="currentColor" d="M52 0Q53 6 59 7Q53 8 52 14Q51 8 45 7Q51 6 52 0"/></symbol>
+  </svg>
+  <div class="wrap" id="app" data-state="home">
+    <picture id="scenery" aria-hidden="true">
+      <source media="(max-aspect-ratio: 4/5)" srcset="dusk.jpg">
+      <img src="twilight.jpg" alt="" fetchpriority="high">
+    </picture>
+    <header>
+      <div class="identity">
+        <img src="mark.svg" alt="" width="42" height="42">
+        <div class="brand">Sukoon</div>
+        <div class="society">LUMS Religious Society</div>
+      </div>
+      <nav aria-label="Resources">
+        <button data-dialog="about" class="plain about" aria-label="About Sukoon"><svg class="icon" aria-hidden="true"><use href="#info"/></svg><span>About</span></button>
+        <button data-dialog="support" class="support"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg><span>Get support</span></button>
+      </nav>
+    </header>
+    <main>
+      <section id="home" aria-labelledby="greeting">
+        <div class="intro">
+          <div class="eyebrow"><svg aria-hidden="true"><use href="#ornament"/></svg>Anxiety check-in<svg aria-hidden="true"><use href="#ornament"/></svg></div>
+          <h1 id="greeting" tabindex="-1">How are you <em>feeling?</em></h1>
+          <p class="lead">Take two minutes to reflect on the past two weeks.</p>
+          <div class="actions">
+            <button id="start" class="primary">Start check-in</button>
+            <button class="secondary breathe"><svg class="icon" aria-hidden="true"><use href="#wind"/></svg>Breathe for a minute</button>
+          </div>
+          <p class="privacy"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>7 questions <span>·</span> Your answers stay on this device</p>
+        </div>
+        <figure>
+          <blockquote>“Surely in the remembrance of Allah do hearts find comfort.”</blockquote>
+          <figcaption>Qur’an 13:28</figcaption>
+        </figure>
+      </section>
+      <section id="quiz" class="panel" hidden aria-labelledby="symptom">
+        <div class="line">
+          <span id="counter" class="tag"></span>
+          <button class="plain small" data-dialog="leave">Exit check-in</button>
+        </div>
+        <div class="progress" aria-hidden="true"></div>
+        <p id="timeframe">Over the last 2 weeks, how often have you been bothered by the following problems?</p>
+        <h2 id="symptom" tabindex="-1" aria-describedby="counter timeframe"></h2>
+        <div id="choices" role="radiogroup" aria-labelledby="symptom" aria-describedby="timeframe"></div>
+        <div class="line navline">
+          <button id="back" class="plain">Back</button>
+          <button id="next" class="primary" disabled>Next</button>
+        </div>
+      </section>
+      <section id="result" class="panel" hidden aria-labelledby="outcome">
+        <div class="line">
+          <span class="tag">Your GAD-7 result</span>
+          <button class="plain small" id="clear">Clear &amp; exit</button>
+        </div>
+        <h2 id="outcome" tabindex="-1"></h2>
+        <p id="suggestion"></p>
+        <p class="context">This score reflects the past two weeks. It can’t diagnose an anxiety disorder.</p>
+        <details id="scale">
+          <summary>How the score works</summary>
+          <p>Each answer adds 0 to 3 points. The seven answers give a total out of 21.</p>
+          <dl>
+            <div><dt>0–4</dt><dd>Minimal</dd></div><div><dt>5–9</dt><dd>Mild</dd></div>
+            <div><dt>10–14</dt><dd>Moderate</dd></div><div><dt>15–21</dt><dd>Severe</dd></div>
+          </dl>
+          <p>A score of 10 or more warrants a conversation with a qualified professional. You can ask for help at any score, especially if anxiety affects sleep, studies or relationships.</p>
+        </details>
+        <div class="actions">
+          <button data-dialog="support" class="primary"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg>Get support</button>
+          <button class="secondary breathe"><svg class="icon" aria-hidden="true"><use href="#wind"/></svg>Breathe for a minute</button>
+        </div>
+        <button id="review" class="plain small">Review answers</button>
+      </section>
+      <section id="breathing" hidden aria-labelledby="breatheTitle">
+        <h2 class="tag" id="breatheTitle" tabindex="-1">A minute to breathe</h2>
+        <div class="orbWrap">
+          <div id="orb" aria-hidden="true"></div>
+          <div class="guide"><span id="phase" role="status"></span><span id="time" role="timer"></span></div>
+        </div>
+        <p id="tip"></p>
+        <div class="actions">
+          <button class="primary" id="pause">Pause</button>
+          <button class="secondary" id="finish">Finish</button>
+        </div>
+      </section>
+      <noscript>Enable JavaScript for the self-check or <a href="https://caps.lums.edu.pk/node/10065">visit LUMS CAPS</a> for support.</noscript>
+    </main>
+  </div>
+  <dialog id="about" aria-labelledby="aboutTitle">
+    <button class="plain close" aria-label="Close" data-close><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="aboutTitle">About Sukoon</h2>
+    <p>LUMS Religious Society made this space for anyone who needs a moment to themselves. Everything here is optional.</p>
+    <h3>The check-in</h3>
+    <p>The GAD-7 asks seven questions about how often anxiety symptoms have bothered you over the last two weeks. It’s a screening tool. Only a qualified professional can make a diagnosis.</p>
+    <h3>Your privacy</h3>
+    <p>Your answers and score stay in this tab. Sukoon doesn’t save them or send them to LRS or anyone else. Clear and exit or reload to erase them. External links open other services with their own privacy policies.</p>
+    <h3>Sources</h3>
+    <p class="source"><a href="https://pubmed.ncbi.nlm.nih.gov/16717171/" target="_blank" rel="noopener noreferrer">GAD-7</a> by Robert L. Spitzer, Janet B. W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc.</p>
+    <p class="source">Breathing prompts adapted from <a href="https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/" target="_blank" rel="noopener noreferrer">NHS guidance</a>. Verse excerpt from <a href="https://quran.com/13/28" target="_blank" rel="noopener noreferrer">The Clear Quran, 13:28</a>, translated by Dr. Mustafa Khattab.</p>
+  </dialog>
+  <dialog id="support" aria-labelledby="helpTitle">
+    <button class="plain close" aria-label="Close" data-close><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="helpTitle">Get support</h2>
+    <p>You can talk to someone at any score. If it’s hard to find the words, you could text a friend, “I’ve been feeling a bit overwhelmed lately. Do you have time for a walk?”</p>
+    <h3>LUMS counselling</h3>
+    <p>CAPS offers enrolled LUMS students free, confidential counselling online and in person.</p>
+    <div class="contact">
+      <a class="primary" href="https://caps.lums.edu.pk/node/10065" target="_blank" rel="noopener noreferrer">How to book with CAPS</a>
+      <a href="mailto:student.counselling@lums.edu.pk">student.counselling@lums.edu.pk</a>
+    </div>
+    <h3>If you need urgent help</h3>
+    <p>Call the LUMS CAPS emergency line at <a class="number" href="tel:+923070247704">0307 024 7704</a>. If you’re in immediate danger, contact local emergency services or go to the nearest emergency department.</p>
+  </dialog>
+  <dialog id="leave" aria-labelledby="leaveTitle">
+    <h2 id="leaveTitle">Leave the check-in?</h2>
+    <p>Leaving clears all your answers and your score.</p>
+    <div class="actions">
+      <button class="primary" data-close>Keep going</button>
+      <button class="secondary" id="exit">Clear &amp; exit</button>
+    </div>
+  </dialog>
+</body>
+</html>
